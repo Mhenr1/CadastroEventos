@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CadastroEventos.Views.Main"
+             Title="Main"
+             NavigationPage.HasNavigationBar="False" >
+    <ScrollView>
+
+        <VerticalStackLayout Spacing="10" Margin="0,20">
+            <Border Style="{StaticResource Principal}">
+                <StackLayout Orientation="Vertical" >
+                    <Label Text="Insira o nome do evento" Style="{StaticResource Headline}"/>
+                    <Entry Placeholder="Nome do evento" x:Name="evento_desc"/>
+                </StackLayout>
+            </Border>
+            <Border Style="{StaticResource Principal}">
+                <StackLayout Orientation="Vertical">
+                    <Label Text="Quando acontecerá o evento?" Style="{StaticResource Headline}"/>
+
+                    <Grid ColumnDefinitions="*, *" RowDefinitions="*,*,*" RowSpacing="5" ColumnSpacing="5">
+
+                        <Label Text="Data de início" Grid.Column="0" Grid.Row="0"/>
+                        <DatePicker Grid.Column="0" Grid.Row="1" HorizontalOptions="Center" x:Name="data_inicio"
+                                    DateSelected="data_inicio_DateSelected"/>
+
+                        <Label Text="Data de término" Grid.Column="1" Grid.Row="0"/>
+                        <DatePicker Grid.Column="1" Grid.Row="1" HorizontalOptions="Center"  x:Name="data_fim" 
+                                    DateSelected="data_fim_DateSelected"/>
+
+                        <Label Text="" x:Name="duracao_evento" Grid.Row="2" Grid.ColumnSpan="2" HorizontalOptions="Start" />
+                    </Grid>
+
+                </StackLayout>
+            </Border>
+            <Border Style="{StaticResource Principal}">
+                <StackLayout Orientation="Vertical" Spacing="5">
+                    <Label Text="Informe o número de participantes:" Style="{StaticResource Headline}"/>
+                    <Entry Placeholder="Número de participantes" x:Name="num_participantes" TextChanged="num_participantes_TextChanged"
+                           HorizontalOptions="Center" MinimumWidthRequest="160" Keyboard="Numeric"/>
+                </StackLayout>
+            </Border>
+            <Border Style="{StaticResource Principal}">
+                <StackLayout Orientation="Vertical" Spacing="5">
+                    <Label Text="Qual o custo por participante?" Style="{StaticResource Headline}"/>
+                    <StackLayout Orientation="Horizontal" HorizontalOptions="Center">
+                        <Label Text="R$" VerticalOptions="Center" Padding="0,0,10,0 "/>
+                        <Entry Placeholder="1000,00" x:Name="custo_participante" TextChanged="custo_participante_TextChanged"
+                               HorizontalOptions="Center" MinimumWidthRequest="160"/>
+                    </StackLayout>
+                </StackLayout>
+            </Border>
+            <Border Style="{StaticResource Principal}">
+                <StackLayout Orientation="Vertical">
+                    <Label Text="Onde?" Style="{StaticResource Headline}"/>
+                    <Picker Title="Escolha uma localidade" x:Name="pck_localidade" ItemDisplayBinding="{Binding Espaco}"
+                             SelectedIndexChanged="pck_localidade_Selected"
+                            SelectedItem="pck_localidade"/>
+                    <Border  Padding="10" Margin="0,10,0,0">
+                        <StackLayout Orientation="Vertical" Spacing="5">
+                            <Label Text="Endereço"/>
+                            <Label x:Name="label_endereco" />
+
+
+                        </StackLayout>
+                    </Border>
+                </StackLayout>
+            </Border>
+            <Button Text="Confirmar" Clicked="Btn_comfirma" HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

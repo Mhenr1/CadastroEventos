@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CadastroEventos.Views.EventoInfos"
+             Title="EventoInfos"
+             NavigationPage.HasNavigationBar="False">
+    <Border Style="{StaticResource Principal}" Margin="10,10,10,25">
+        <VerticalStackLayout>
+            <Label 
+            Text="Detalhes do Evento"   Style="{StaticResource Headline}"
+           HorizontalOptions="Center" />
+            <HorizontalStackLayout>
+                <Label Text="Evento: "/>
+                <Label  Text="{Binding Nome}"/>
+            </HorizontalStackLayout>
+            <FlexLayout Wrap="Wrap">
+                <FlexLayout.Resources>
+                    <Style TargetType="Label">
+                        <Setter Property="Margin" Value="0,0,2,0"/>
+                    </Style>
+                </FlexLayout.Resources>
+                <Label Text="Ocorrerá entre os dias "/>
+                <Label  Text="{Binding DataInicio, StringFormat='{}{0:dd/MM/yyyy}'}"/>
+                <Label Text="e"/>
+                <Label  Text="{Binding DataFim, StringFormat='{}{0:dd/MM/yyyy},'}"/>
+                <Label Text="{Binding DuracaoEvento, StringFormat='com duração de {0} dias'}"/>
+
+            </FlexLayout>
+            <FlexLayout  Direction="Row" Wrap="Wrap" 
+                         AlignItems="Center" JustifyContent="Start" >
+
+                <FlexLayout.Resources>
+                    <Style TargetType="Label">
+                        <Setter Property="Margin" Value="0,0,2,0"/>
+                    </Style>
+                </FlexLayout.Resources>
+                
+                <Label Text="No"/>
+                <Label Text="{Binding Local.Espaco}"/>
+                <Label Text="localizado em: "/>
+                <Label Text="{Binding Local.Endereco, StringFormat='{0},'}"/>
+                <Label Text="{Binding Local.Numero, StringFormat='{0},'}"/>
+                <Label Text="{Binding Local.CEP, StringFormat='CEP: {0}'}"/>
+            </FlexLayout>
+            <FlexLayout  Direction="Row" Wrap="Wrap" 
+              AlignItems="Center" JustifyContent="Start" >
+
+                <FlexLayout.Resources>
+                    <Style TargetType="Label">
+                        <Setter Property="Margin" Value="0,0,2,0"/>
+                    </Style>
+                </FlexLayout.Resources>
+
+                <Label Text="{Binding QuantidadeParticipantes, StringFormat='O evento contará com a presença de {0} participantes,'} "/>
+                <Label Text="{Binding CustoTotal, StringFormat='com o custo total de R${0:N2},'} "/>
+
+
+            </FlexLayout>
+        </VerticalStackLayout>
+    </Border>
+</ContentPage>
